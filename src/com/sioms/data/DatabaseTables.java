@@ -1,11 +1,7 @@
 package com.sioms.data;
 
-import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DatabaseTables<K, V>{
-    private ConcurrentMap<K, V> objects;
-
-    public DatabaseTables(){
-
-    }
+    private final ConcurrentHashMap<K, V> objects = new ConcurrentHashMap<>();
 }
