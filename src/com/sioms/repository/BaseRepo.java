@@ -15,7 +15,7 @@ public class BaseRepo<T, ID> implements BaseRepoInterface<T, ID> {
     }
 
     @Override
-    public void save(T entity) {
+    public void save(T entity){
         ID id = idExtractor.apply(entity);
     }
 
