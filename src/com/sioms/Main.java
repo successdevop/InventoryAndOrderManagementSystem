@@ -41,17 +41,20 @@ public class Main{
 //            ex.printStackTrace();
 //        }
 
-        try(FileInputStream fileInputStream = new FileInputStream("employee.ser");
-        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)){
-            Employee employee = (Employee) objectInputStream.readObject();
-            System.out.println(employee);
-            UUID id = employee.getId();
-            String address = employee.getAddress();
-            LocalDateTime timestampData = employee.getTimestampData().getCreatedAt();
-            EmployeeRole role = employee.getEmployeeRole();
-            System.out.println(id+", "+address+", "+timestampData+", "+role);
-        }catch(IOException | ClassNotFoundException e){
-            e.printStackTrace();
-        }
+//        try(FileInputStream fileInputStream = new FileInputStream("employee.ser");
+//        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)){
+//            Employee employee = (Employee) objectInputStream.readObject();
+//            System.out.println(employee);
+//            UUID id = employee.getId();
+//            String address = employee.getAddress();
+//            LocalDateTime timestampData = employee.getTimestampData().getCreatedAt();
+//            EmployeeRole role = employee.getEmployeeRole();
+//            System.out.println(id+", "+address+", "+timestampData+", "+role);
+//        }catch(IOException | ClassNotFoundException e){
+//            e.printStackTrace();
+//        }
+
+        String currentDirectory = System.getProperty("user.dir");
+        System.out.println(currentDirectory);
     }
 }
