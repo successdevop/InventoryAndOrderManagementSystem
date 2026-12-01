@@ -1,7 +1,7 @@
 package com.sioms.repository;
 
 import com.sioms.data.DatabaseTables;
-import com.sioms.interfaces.EmployeeInterface;
+import com.sioms.interfaces.repository.EmployeeInterface;
 import com.sioms.models.identity.Employee;
 
 import java.util.Optional;
@@ -19,11 +19,21 @@ public class EmployeeRepository extends BaseRepo<Employee, UUID> implements Empl
 
     @Override
     public Optional<Employee> findEmployeeByEmail(String email) {
-        return Optional.empty();
+        if(email == null || storage.isEmpty())
+            return Optional.empty();
+
+        return storage.values().stream()
+                .filter(emp -> email.equals(emp.getEmail()))
+                .findFirst();
     }
 
     @Override
-    public Optional<Employee> findEmployeeByPhoneNumber(String email) {
-        return Optional.empty();
+    public Optional<Employee> findEmployeeByPhoneNumber(String phoneNumber) {
+        if (phoneNumber == null || storage.isEmpty())
+            return Optional.empty();
+
+        return storage.values().stream()
+                .filter(emp -> phoneNumber.equals(emp.getPhoneNumber()))
+                .findFirst();
     }
 }
