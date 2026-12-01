@@ -1,4 +1,4 @@
-package com.sioms.interfaces;
+package com.sioms.interfaces.repository;
 
 import com.sioms.models.identity.Employee;
 
