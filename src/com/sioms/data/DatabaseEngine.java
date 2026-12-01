@@ -7,14 +7,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class DatabaseEngine{
+    private static final Path storageDirectory = Path.of("data");
 
     private DatabaseEngine() throws IOException {
-        Files.createDirectories(Path.of("data"));
+        Files.createDirectories(storageDirectory);
     }
 
-    public static synchronized <T> void saveToFile(T entity, String filePath) throws IOException{
+    public static synchronized <T> void saveToFile(T entity, Path storageFile) throws IOException{
         try(
-                FileOutputStream fileInput = new FileOutputStream(filePath);
+                FileOutputStream fileInput = new FileOutputStream(storageDirectory+"/"+storageFile);
                 ObjectOutputStream output = new ObjectOutputStream(fileInput)
         ){
             output.writeObject(entity);
