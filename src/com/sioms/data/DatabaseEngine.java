@@ -15,7 +15,7 @@ public class DatabaseEngine{
 
     public static synchronized <T> void saveToFile(T entity, Path storageFile) throws IOException{
         try(
-                FileOutputStream fileInput = new FileOutputStream(storageDirectory+"/"+storageFile);
+                FileOutputStream fileInput = new FileOutputStream(storageDirectory+"/"+storageFile, true);
                 ObjectOutputStream output = new ObjectOutputStream(fileInput)
         ){
             output.writeObject(entity);
