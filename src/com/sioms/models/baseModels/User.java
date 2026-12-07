@@ -1,11 +1,15 @@
 package com.sioms.models.baseModels;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
 
 public abstract class User implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private UUID id;
     private String email;
     private String phoneNumber;

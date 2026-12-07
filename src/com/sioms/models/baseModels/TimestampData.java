@@ -1,10 +1,14 @@
 package com.sioms.models.baseModels;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
 
 public class TimestampData implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private final LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 

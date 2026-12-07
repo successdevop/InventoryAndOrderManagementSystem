@@ -5,5 +5,6 @@ public enum EmployeeRole {
     INVENTORY_MANAGER,
     SALES_REPRESENTATIVE,
     WAREHOUSE_OFFICER,
-    AUDITOR
+    AUDITOR,
+    PENDING
 }
