@@ -1,5 +1,7 @@
 package com.sioms.controller;
 
+import com.sioms.dto.employee.EmployeeCreateRequestDTO;
+import com.sioms.dto.employee.EmployeeResponseDTO;
 import com.sioms.exceptions.AppExceptionHandler;
 import com.sioms.models.identity.Employee;
 import com.sioms.service.AuthServiceImp;
@@ -14,8 +16,7 @@ public class AuthController{
         this.authServiceImp = authServiceImp;
     }
 
-    public Employee registerEmployee(String email, String phoneNumber, String address, String firstName,
-                                     String lastName, String passwordHash) throws IOException, AppExceptionHandler {
-        return authServiceImp.registerEmployee(email, phoneNumber, address, firstName, lastName, passwordHash);
+    public EmployeeResponseDTO registerEmployee(EmployeeCreateRequestDTO employeeCreateRequestDTO) throws IOException, AppExceptionHandler {
+        return authServiceImp.registerEmployee(employeeCreateRequestDTO);
     }
 }

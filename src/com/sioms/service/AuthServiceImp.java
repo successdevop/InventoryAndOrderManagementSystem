@@ -1,5 +1,8 @@
 package com.sioms.service;
 
+import com.sioms.dto.employee.EmployeeCreateRequestDTO;
+import com.sioms.dto.employee.EmployeeResponseDTO;
+import com.sioms.dtoMappers.EmployeeMapper;
 import com.sioms.enums.EmployeeRole;
 import com.sioms.exceptions.AppExceptionHandler;
 import com.sioms.interfaces.repository.EmployeeInterface;
@@ -23,26 +26,25 @@ public class AuthServiceImp implements AuthServiceInterface {
     }
 
     @Override
-    public Employee registerEmployee(String email, String phoneNumber, String address, String firstName,
-                                     String lastName, String passwordHash) throws AppExceptionHandler, IOException {
-        Optional<Employee> employee = employeeInterface.findEmployeeByEmail(email);
+    public EmployeeResponseDTO registerEmployee(EmployeeCreateRequestDTO employeeCreateRequestDTO) throws AppExceptionHandler, IOException {
+        Optional<EmployeeResponseDTO> employee = employeeInterface.findEmployeeByEmail(employeeCreateRequestDTO.email());
         if(employee.isPresent()){
             throw new AppExceptionHandler("Employee already exist");
         }
 
-        Optional<Employee> employeePhoneNumber = employeeInterface.findEmployeeByPhoneNumber(phoneNumber);
+        Optional<EmployeeResponseDTO> employeePhoneNumber = employeeInterface.findEmployeeByPhoneNumber(employeeCreateRequestDTO.phoneNumber());
         if (employeePhoneNumber.isPresent()){
             throw new AppExceptionHandler("Phone Number already taken");
         }
 
-        String hashedPassword = hashPassword(passwordHash);
+        String hashedPassword = hashPassword(employeeCreateRequestDTO.password());
 
-        Employee newEmployee = new Employee(generateID(), email, phoneNumber, isActive, address, timestampData, firstName,
-                lastName, EmployeeRole.ADMIN, hashedPassword, null);
+        Employee newEmployee = EmployeeMapper.toEntity(employeeCreateRequestDTO, generateID(), true,
+                new TimestampData(), EmployeeRole.ADMIN, hashedPassword, null);
 
         employeeInterface.save(newEmployee);
 
-        return newEmployee;
+        return EmployeeMapper.toEmployeeResponseDTO(newEmployee);
     }
 
     @Override

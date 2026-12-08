@@ -1,6 +1,8 @@
 package com.sioms.repository;
 
 import com.sioms.data.DatabaseTables;
+import com.sioms.dto.employee.EmployeeResponseDTO;
+import com.sioms.dtoMappers.EmployeeMapper;
 import com.sioms.interfaces.repository.EmployeeInterface;
 import com.sioms.models.identity.Employee;
 
@@ -17,24 +19,26 @@ public class EmployeeRepository extends BaseRepo<Employee, UUID> implements Empl
     }
 
     @Override
-    public Optional<Employee> findEmployeeByEmail(String email) {
+    public Optional<EmployeeResponseDTO> findEmployeeByEmail(String email) {
         if(email == null || email.isBlank() || storage.isEmpty())
             return Optional.empty();
 
         return storage.values()
                 .stream()
                 .filter(emp -> email.equals(emp.getEmail()))
-                .findFirst();
+                .findFirst()
+                .map(EmployeeMapper::toEmployeeResponseDTO);
     }
 
     @Override
-    public Optional<Employee> findEmployeeByPhoneNumber(String phoneNumber) {
+    public Optional<EmployeeResponseDTO> findEmployeeByPhoneNumber(String phoneNumber) {
         if (phoneNumber == null || storage.isEmpty())
             return Optional.empty();
 
         return storage.values()
                 .stream()
                 .filter(emp -> phoneNumber.equals(emp.getPhoneNumber()))
-                .findFirst();
+                .findFirst()
+                .map(EmployeeMapper::toEmployeeResponseDTO);
     }
 }
