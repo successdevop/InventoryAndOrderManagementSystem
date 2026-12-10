@@ -29,15 +29,6 @@ public abstract class User implements Serializable {
         this.timestampData = timestampData;
     }
 
-    protected User(User source){
-        this.id = source.id;
-        this.email = source.email;
-        this.phoneNumber = source.phoneNumber;
-        this.isActive = source.isActive;
-        this.address = source.address;
-        this.timestampData = source.timestampData;
-    }
-
     public UUID getId() {
         return id;
     }

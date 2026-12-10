@@ -21,13 +21,6 @@ public final class Supplier extends User implements Serializable {
         this.businessEntity = businessEntity;
     }
 
-    Supplier(Supplier source) {
-        super(source);
-        this.rating = source.rating;
-        this.paymentTerms = source.paymentTerms;
-        this.businessEntity = source.businessEntity;
-    }
-
     public int getRating() {
         return rating;
     }

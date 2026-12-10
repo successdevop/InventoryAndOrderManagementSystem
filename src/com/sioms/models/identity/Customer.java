@@ -16,19 +16,12 @@ public final class Customer extends User implements Serializable {
     private final BusinessEntity businessEntity;
 
 
-    Customer(UUID id, String email, String phoneNumber, boolean isActive, String address, TimestampData timestampData,
+    public Customer(UUID id, String email, String phoneNumber, boolean isActive, String address, TimestampData timestampData,
              CustomerType customerType, BigDecimal totalPurchase, BusinessEntity businessEntity) {
         super(id, email, phoneNumber, isActive, address, timestampData);
         this.customerType = customerType;
         this.totalPurchase = totalPurchase;
         this.businessEntity = businessEntity;
-    }
-
-    Customer(Customer source) {
-        super(source);
-        this.customerType = source.customerType;
-        this.totalPurchase = source.totalPurchase;
-        this.businessEntity = source.businessEntity;
     }
 
     public CustomerType getCustomerType() {

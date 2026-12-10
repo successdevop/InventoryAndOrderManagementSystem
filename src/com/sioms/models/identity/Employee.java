@@ -32,15 +32,6 @@ public final class Employee extends User implements Serializable {
         this.lastLoginAt = lastLoginAt;
     }
 
-    public Employee(Employee source) {
-        super(source);
-        this.firstName = source.firstName;
-        this.lastName = source.lastName;
-        this.employeeRole = source.employeeRole;
-        this.passwordHash = source.passwordHash;
-        this.lastLoginAt = source.lastLoginAt;
-    }
-
     public String getFirstName() {
         return firstName;
     }
