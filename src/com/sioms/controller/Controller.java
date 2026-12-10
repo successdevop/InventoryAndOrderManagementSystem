@@ -6,4 +6,8 @@ public class Controller{
     public Controller(AuthController authController){
         this.authController = authController;
     }
+
+    public AuthController getAuthController() {
+        return authController;
+    }
 }
