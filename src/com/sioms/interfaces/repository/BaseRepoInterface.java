@@ -12,7 +12,7 @@ public interface BaseRepoInterface<T, ID>{
 
     List<T> findAll();
 
-    boolean update(ID id, T entity);
+    boolean update(ID id, T entity) throws IOException;
 
-    boolean delete(ID id);
+    boolean delete(ID id) throws IOException;
 }
