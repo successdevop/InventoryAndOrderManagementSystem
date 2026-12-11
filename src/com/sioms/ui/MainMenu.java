@@ -8,5 +8,5 @@ public class MainMenu{
         System.out.println("3. Forgot password");
     }
 
-
+    public void EmployeeAccountCreation(){}
 }

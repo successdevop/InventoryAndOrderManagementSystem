@@ -6,7 +6,6 @@ import com.sioms.ui.MainMenu;
 
 import java.io.*;
 
-import static com.sioms.config.Config.DATABASE_FILE;
 import static com.sioms.utility.InputUtil.readIntPrompt;
 
 

@@ -13,6 +13,7 @@ public class DatabaseEngine{
 
     private DatabaseEngine() throws IOException {
         Files.createDirectories(storageDirectory);
+        loadFromFile();
     }
 
     public static synchronized <T> void saveToFile(T entity, Path storageFile) throws IOException{
@@ -53,7 +54,7 @@ public class DatabaseEngine{
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> void loadFromFile() throws IOException {
+    private <T> void loadFromFile() throws IOException {
 
         try(Stream<Path> stream = Files.list(DatabaseEngine.storageDirectory)){
             stream.filter(Files::isRegularFile).forEach(file->{
@@ -66,10 +67,11 @@ public class DatabaseEngine{
         }
     }
 
-    public static synchronized void getInstance() throws IOException {
+    public static synchronized DatabaseEngine getInstance() throws IOException {
         if(instance == null){
             instance = new DatabaseEngine();
-            loadFromFile();
         }
+
+        return instance;
     }
 }
