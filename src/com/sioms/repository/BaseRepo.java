@@ -17,12 +17,12 @@ public class BaseRepo<T, ID> implements BaseRepoInterface<T, ID> {
     private final Function<T, ID> idExtractor;
     private final ConcurrentMap<ID, T> storage;
 
-    public BaseRepo(Function<T, ID> idExtractor){
+    protected BaseRepo(Function<T, ID> idExtractor){
         this.idExtractor = Objects.requireNonNull(idExtractor);
         this.storage = new ConcurrentHashMap<>();
     }
 
-    public ConcurrentMap<ID, T> getStorage() {
+    protected ConcurrentMap<ID, T> getStorage() {
         return storage;
     }
 

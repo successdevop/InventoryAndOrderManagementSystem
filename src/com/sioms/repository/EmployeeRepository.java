@@ -1,5 +1,6 @@
 package com.sioms.repository;
 
+import com.sioms.data.DatabaseEngine;
 import com.sioms.data.DatabaseTable;
 import com.sioms.dto.employee.EmployeeResponseDTO;
 import com.sioms.dtoMappers.EmployeeMapper;
@@ -14,7 +15,7 @@ import java.util.function.Function;
 
 public class EmployeeRepository extends BaseRepo<Employee, UUID> implements EmployeeInterface {
 
-    public EmployeeRepository(Function<Employee, UUID> idExtractor) {
+    protected EmployeeRepository(Function<Employee, UUID> idExtractor) {
         super(idExtractor);
     }
 
