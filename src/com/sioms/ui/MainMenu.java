@@ -1,13 +1,18 @@
 package com.sioms.ui;
 
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+
 public class MainMenu{
     public static void main(String[] args){
-        String name = "Success";
-        int age = 97;
-        String myText = "I would love to live the kind of life mr "+name+" actually lived. At age "+age+", " +
-                "the man was still impacting his world";
-        System.out.println(myText);
+//        String text = "A😍B";
+      StringBuilder builder = new StringBuilder(1000);
+        builder.append("I love java so much");
+        System.out.println(builder.length());
+        System.out.println(builder.capacity());
     }
 
     public static String parsePhoneNumber(String phoneNumber){
